@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduMate — Team Technical Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080810;
+  --surface: #10101a;
+  --surface2: #16161f;
+  --surface3: #1c1c28;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.04);
+  --text: #dcdcf0;
+  --muted: #6060a0;
+  --muted2: #9090b8;
+  --ayesha: #a78bfa;
+  --ayesha-dim: rgba(167,139,250,0.12);
+  --ayesha-border: rgba(167,139,250,0.3);
+  --laraib: #34d399;
+  --laraib-dim: rgba(52,211,153,0.12);
+  --laraib-border: rgba(52,211,153,0.3);
+  --muqaddas: #60a5fa;
+  --muqaddas-dim: rgba(96,165,250,0.12);
+  --muqaddas-border: rgba(96,165,250,0.3);
+  --khalida: #fb923c;
+  --khalida-dim: rgba(251,146,60,0.12);
+  --khalida-border: rgba(251,146,60,0.3);
+  --gold: #fbbf24;
+  --red: #f87171;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.75;
+  font-size: 14.5px;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  padding: 72px 40px 56px;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 55% at 50% -5%, rgba(167,139,250,0.22) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'DM Mono', monospace; font-size: 10.5px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ayesha);
+  border: 1px solid var(--ayesha-border);
+  border-radius: 100px; padding: 5px 16px;
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 800; letter-spacing: -0.04em; line-height: 0.95;
+  margin-bottom: 8px;
+}
+.hero h1 em { color: var(--ayesha); font-style: normal; }
+.hero-sub { font-size: 15px; color: var(--muted2); max-width: 500px; margin: 18px auto 0; }
+.team-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 36px; }
+.t-pill { font-family: 'DM Mono', monospace; font-size: 11px; padding: 5px 14px; border-radius: 100px; border: 1px solid; }
+.t-a { color: var(--ayesha); border-color: var(--ayesha-border); background: var(--ayesha-dim); }
+.t-l { color: var(--laraib); border-color: var(--laraib-border); background: var(--laraib-dim); }
+.t-m { color: var(--muqaddas); border-color: var(--muqaddas-border); background: var(--muqaddas-dim); }
+.t-k { color: var(--khalida); border-color: var(--khalida-border); background: var(--khalida-dim); }
+
+/* NAV */
+.toc {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(8,8,16,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex; gap: 0; overflow-x: auto; scrollbar-width: none;
+}
+.toc::-webkit-scrollbar { display: none; }
+.toc a {
+  text-decoration: none; color: var(--muted);
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 14px 16px; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.toc a:hover { color: var(--text); border-color: var(--ayesha); }
+
+/* LAYOUT */
+.container { max-width: 920px; margin: 0 auto; padding: 0 32px; }
+
+/* SECTION HEADER */
+.sec-hdr { display: flex; align-items: center; gap: 16px; margin: 64px 0 30px; }
+.sec-num { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.14em; white-space: nowrap; }
+.sec-line { flex:1; height:1px; background: var(--border); }
+.sec-title { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+
+/* ARCH BOX */
+.arch { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 20px; }
+.arch-row { display: grid; grid-template-columns: 1fr 1fr; }
+.arch-row.single { grid-template-columns: 1fr; }
+.arch-cell { padding: 22px 26px; border-right: 1px solid var(--border2); border-bottom: 1px solid var(--border2); }
+.arch-cell:last-child { border-right: none; }
+.arch-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
+.arch-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.arch-tech { font-size: 12.5px; color: var(--muted2); }
+.arch-arrow { grid-column: 1 / -1; background: var(--surface2); text-align: center; padding: 10px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); border-bottom: 1px solid var(--border2); letter-spacing: 0.06em; }
+.arch-a .arch-label { color: var(--ayesha); }
+.arch-l .arch-label { color: var(--laraib); }
+.arch-m .arch-label { color: var(--muqaddas); }
+.arch-k .arch-label { color: var(--khalida); }
+
+/* MEMBER CARDS */
+.member { border-radius: 20px; overflow: hidden; margin-bottom: 28px; border: 1px solid; }
+.member-a { border-color: var(--ayesha-border); }
+.member-l { border-color: var(--laraib-border); }
+.member-m { border-color: var(--muqaddas-border); }
+.member-k { border-color: var(--khalida-border); }
+
+.m-header { padding: 28px 30px; display: flex; align-items: flex-start; gap: 18px; border-bottom: 1px solid var(--border); }
+.m-avatar { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; flex-shrink: 0; border: 1px solid; }
+.av-a { background: var(--ayesha-dim); color: var(--ayesha); border-color: var(--ayesha-border); }
+.av-l { background: var(--laraib-dim); color: var(--laraib); border-color: var(--laraib-border); }
+.av-m { background: var(--muqaddas-dim); color: var(--muqaddas); border-color: var(--muqaddas-border); }
+.av-k { background: var(--khalida-dim); color: var(--khalida); border-color: var(--khalida-border); }
+
+.m-info { flex:1; }
+.m-name { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 2px; }
+.col-a { color: var(--ayesha); }
+.col-l { color: var(--laraib); }
+.col-m { color: var(--muqaddas); }
+.col-k { color: var(--khalida); }
+.m-role { font-size: 13px; color: var(--muted2); margin-bottom: 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: 'DM Mono', monospace; font-size: 11px; padding: 3px 10px; border-radius: 6px; border: 1px solid; }
+.tag-a { color: var(--ayesha); border-color: var(--ayesha-border); background: var(--ayesha-dim); }
+.tag-l { color: var(--laraib); border-color: var(--laraib-border); background: var(--laraib-dim); }
+.tag-m { color: var(--muqaddas); border-color: var(--muqaddas-border); background: var(--muqaddas-dim); }
+.tag-k { color: var(--khalida); border-color: var(--khalida-border); background: var(--khalida-dim); }
+
+.m-body { padding: 28px 30px; }
+.sub-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; margin-top: 24px; }
+.sub-label:first-child { margin-top: 0; }
+
+/* TASK LIST */
+.task-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.task-item { display: flex; gap: 12px; align-items: flex-start; background: var(--surface2); border: 1px solid var(--border2); border-radius: 10px; padding: 12px 16px; font-size: 13.5px; line-height: 1.55; }
+.task-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.task-text strong { font-weight: 500; display: block; color: var(--text); }
+.task-text span { color: var(--muted2); font-size: 12.5px; }
+
+/* CODE */
+.code { background: #070710; border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; overflow-x: auto; margin: 10px 0; }
+.code pre { font-family: 'DM Mono', monospace; font-size: 12px; line-height: 1.85; color: #b0b8d8; white-space: pre; }
+.kw { color: #a78bfa; }
+.ty { color: #60a5fa; }
+.st { color: #34d399; }
+.fn { color: #fb923c; }
+.cm { color: #383860; }
+.num { color: #fbbf24; }
+
+/* DB */
+.db-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 4px 0 16px; }
+.db-tbl { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.db-tbl-head { background: var(--laraib-dim); border-bottom: 1px solid var(--laraib-border); padding: 9px 14px; font-family: 'DM Mono', monospace; font-size: 11.5px; color: var(--laraib); font-weight: 500; }
+.db-tbl-body { padding: 8px 14px; }
+.db-col { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted2); padding: 3.5px 0; border-bottom: 1px solid rgba(255,255,255,0.03); display: flex; justify-content: space-between; gap: 8px; }
+.db-col:last-child { border-bottom: none; }
+.db-col .dt { color: #5a7af5; font-size: 10px; }
+.pk { color: var(--gold) !important; }
+.fk { color: var(--khalida) !important; }
+
+/* ENDPOINTS */
+.ep-list { display: flex; flex-direction: column; gap: 7px; }
+.ep { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; flex-wrap: wrap; }
+.method { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 6px; min-width: 52px; text-align: center; flex-shrink: 0; }
+.GET { background: var(--laraib-dim); color: var(--laraib); }
+.POST { background: var(--ayesha-dim); color: var(--ayesha); }
+.PUT { background: var(--khalida-dim); color: var(--khalida); }
+.ep-path { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text); flex:1; min-width: 200px; }
+.ep-note { font-size: 12px; color: var(--muted2); }
+
+/* PUBLISH */
+.pub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pub-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; }
+.pub-card.rec { border-color: var(--ayesha-border); }
+.pub-platform { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.pub-for { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted); margin-bottom: 14px; }
+.pub-steps { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.pub-steps li { font-size: 13px; color: var(--muted2); padding-left: 16px; position: relative; }
+.pub-steps li::before { content:'→'; position:absolute; left:0; color:var(--muted); font-size:10px; top:3px; }
+.rec-badge { float: right; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gold); border: 1px solid rgba(251,191,36,0.3); background: rgba(251,191,36,0.08); border-radius: 6px; padding: 2px 8px; }
+
+/* INFO BOX */
+.info { background: var(--surface2); border-left: 3px solid var(--ayesha); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 12px 0; font-size: 13.5px; color: var(--muted2); }
+.info strong { color: var(--text); }
+.warn { border-left-color: var(--khalida); }
+.success { border-left-color: var(--laraib); }
+
+/* FLOW */
+.flow { display: flex; align-items: center; flex-wrap: wrap; gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 8px; }
+.flow-box { font-family: 'DM Mono', monospace; font-size: 11.5px; padding: 7px 14px; border-radius: 8px; border: 1px solid; white-space: nowrap; }
+.flow-arr { color: var(--muted); padding: 0 8px; font-size: 14px; }
+
+/* PAGE CARDS */
+.page-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 10px; }
+.page-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.page-file { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ayesha); background: var(--ayesha-dim); border: 1px solid var(--ayesha-border); border-radius: 5px; padding: 1px 8px; }
+.page-desc { font-size: 13px; color: var(--muted2); margin-bottom: 12px; }
+.feat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.feat-chip { font-size: 12px; color: var(--muted2); background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; }
+
+/* AI FEATURE */
+.ai-feature { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 10px; }
+.ai-f-head { background: var(--khalida-dim); border-bottom: 1px solid var(--khalida-border); padding: 12px 18px; display: flex; align-items: center; gap: 10px; }
+.ai-f-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--khalida); }
+.ai-f-body { padding: 14px 18px; font-size: 13.5px; color: var(--muted2); }
+.ai-f-body strong { color: var(--text); }
+
+@media (max-width: 640px) {
+  .hero { padding: 52px 20px 40px; }
+  .toc { padding: 0 16px; }
+  .container { padding: 0 16px; }
+  .pub-grid { grid-template-columns: 1fr; }
+  .m-header { flex-direction: column; }
+  .arch-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">📚 EduMate · Team Technical Guide</div>
+  <h1>Build <em>EduMate</em><br>The Right Way</h1>
+  <p class="hero-sub">Who builds what, how every layer connects, and how to ship the app — a complete guide for all four of you.</p>
+  <div class="team-row">
+    <span class="t-pill t-a">👩‍💻 Ayesha — Frontend</span>
+    <span class="t-pill t-l">🗄️ Laraib — Database</span>
+    <span class="t-pill t-m">⚙️ Muqaddas — Backend</span>
+    <span class="t-pill t-k">🤖 Khalida — AI</span>
+  </div>
+</div>
+
+<nav class="toc">
+  <a href="#arch">Architecture</a>
+  <a href="#ayesha">Ayesha</a>
+  <a href="#laraib">Laraib</a>
+  <a href="#muqaddas">Muqaddas</a>
+  <a href="#khalida">Khalida</a>
+  <a href="#connect">How It Connects</a>
+  <a href="#publish">Publishing</a>
+</nav>
+
+<div class="container">
+
+<!-- ═══ ARCHITECTURE ═══ -->
+<section id="arch">
+  <div class="sec-hdr">
+    <span class="sec-num">01</span>
+    <div class="sec-line"></div>
+    <h2 class="sec-title">System Architecture — The Big Picture</h2>
+  </div>
+
+  <div class="arch">
+    <div class="arch-row single">
+      <div class="arch-cell arch-a">
+        <div class="arch-label">🎨 Frontend — Ayesha</div>
+        <div class="arch-name">Web App (Browser)</div>
+        <div class="arch-tech">HTML · CSS · JavaScript · Firebase Auth (Google Sign-In)</div>
+      </div>
+    </div>
+    <div class="arch-arrow">↕ fetch() HTTP requests — sends Firebase token in every request header</div>
+    <div class="arch-row single">
+      <div class="arch-cell arch-m">
+        <div class="arch-label">⚙️ Backend API — Muqaddas</div>
+        <div class="arch-name">ASP.NET Core Web API</div>
+        <div class="arch-tech">C# OOP · REST Endpoints · Business Logic · Validates Firebase JWT tokens</div>
+      </div>
+    </div>
+    <div class="arch-arrow">↕ SQL queries (ADO.NET / Entity Framework Core)</div>
+    <div class="arch-row single">
+      <div class="arch-cell arch-l">
+        <div class="arch-label">🗄️ Database — Laraib</div>
+        <div class="arch-name">SQL Server</div>
+        <div class="arch-tech">T-SQL · Tables · Stored Procedures · Views · Triggers</div>
+      </div>
+    </div>
+    <div class="arch-arrow">↕ HTTP API calls — triggered by backend when AI features are requested</div>
+    <div class="arch-row single">
+      <div class="arch-cell arch-k">
+        <div class="arch-label">🤖 AI Layer — Khalida</div>
+        <div class="arch-name">AI Integration Module (AIService.cs)</div>
+        <div class="arch-tech">Google Gemini API (free) · Study Plans · Notes · Quizzes · Flashcards · Tutor Chat</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info">
+    <strong>In simple terms:</strong> The browser (Ayesha) talks to the C# backend (Muqaddas). The backend reads/writes the SQL database (Laraib). When AI is needed, the backend calls Khalida's AIService class, which hits the Gemini API and returns results back up the chain.
+  </div>
+</section>
+
+<!-- ═══ AYESHA ═══ -->
+<section id="ayesha">
+  <div class="sec-hdr">
+    <span class="sec-num">02</span>
+    <div class="sec-line"></div>
+    <h2 class="sec-title col-a">Ayesha — Frontend</h2>
+  </div>
+
+  <div class="member member-a">
+    <div class="m-header">
+      <div class="m-avatar av-a">A</div>
+      <div class="m-info">
+        <div class="m-name col-a">Ayesha Abdullah</div>
+        <div class="m-role">Frontend Developer · All UI Pages · Firebase Authentication</div>
+        <div class="tags">
+          <span class="tag tag-a">HTML5</span>
+          <span class="tag tag-a">CSS3</span>
+          <span class="tag tag-a">JavaScript ES6+</span>
+          <span class="tag tag-a">Firebase Auth</span>
+          <span class="tag tag-a">Chart.js</span>
+        </div>
+      </div>
+    </div>
+    <div class="m-body">
+
+      <div class="sub-label">What you are building</div>
+      <div class="info">
+        <strong>A Web App</strong> — it runs in any browser on any device (mobile, laptop). No app store needed. Users open a URL and it works. Your HTML/CSS/JS files are the entire user interface that all four of you see in the screenshots.
+      </div>
+
+      <div class="sub-label">Folder structure</div>
+      <div class="code"><pre>
+edumate/
+├── index.html            <span class="cm">← Login / Google Sign-In screen</span>
+├── onboarding.html       <span class="cm">← Class level + subject selection (2 steps)</span>
+├── dashboard.html        <span class="cm">← Main home (Hello Ayesha screen)</span>
+├── study.html            <span class="cm">← Study page with chapters + actions</span>
+├── focus.html            <span class="cm">← Pomodoro timer page</span>
+├── stats.html            <span class="cm">← Analytics / charts page</span>
+├── groups.html           <span class="cm">← My Groups + Discover tab</span>
+├── group-detail.html     <span class="cm">← Single group detail view</span>
+├── css/
+│   ├── globals.css       <span class="cm">← CSS variables, fonts, reset, bottom nav</span>
+│   ├── dashboard.css
+│   ├── study.css
+│   ├── focus.css
+│   ├── stats.css
+│   └── groups.css
+├── js/
+│   ├── firebase.js       <span class="cm">← Firebase init + Google Sign-In logic</span>
+│   ├── api.js            <span class="cm">← ALL fetch() calls to backend in one place</span>
+│   ├── dashboard.js      <span class="cm">← Greeting, streak, XP, continue card</span>
+│   ├── study.js          <span class="cm">← Chapter accordion, action buttons</span>
+│   ├── focus.js          <span class="cm">← Pomodoro countdown timer logic</span>
+│   ├── stats.js          <span class="cm">← Chart.js graphs</span>
+│   └── groups.js         <span class="cm">← Tab toggle, join/leave groups</span>
+└── assets/               <span class="cm">← Logo, icons, images</span></pre></div>
+
+      <div class="sub-label">Page-by-page responsibilities</div>
+
+      <div class="page-card">
+        <div class="page-title">🔐 Login Page <span class="page-file">index.html</span></div>
+        <div class="page-desc">First screen. One action: Continue with Google.</div>
+        <div class="feat-chips">
+          <span class="feat-chip">Firebase Google Sign-In button</span>
+          <span class="feat-chip">On success → check if user is onboarded (call backend)</span>
+          <span class="feat-chip">New user → redirect to onboarding.html</span>
+          <span class="feat-chip">Returning user → redirect to dashboard.html</span>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <div class="page-title">🎓 Onboarding <span class="page-file">onboarding.html</span></div>
+        <div class="page-desc">Step 1: Pick class level. Step 2: Pick subjects (+ language if OOP/PF).</div>
+        <div class="feat-chips">
+          <span class="feat-chip">Step 1: Class selector cards (9th–University)</span>
+          <span class="feat-chip">Step 2: Subject chips (toggle selected/unselected)</span>
+          <span class="feat-chip">If OOP or PF selected → show language picker (C#, Python, etc.)</span>
+          <span class="feat-chip">"Start Learning →" → POST to backend to save profile</span>
+          <span class="feat-chip">Redirect to dashboard.html</span>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <div class="page-title">🏠 Dashboard <span class="page-file">dashboard.html</span></div>
+        <div class="page-desc">The "Hello Ayesha" screen — main home.</div>
+        <div class="feat-chips">
+          <span class="feat-chip">Dynamic greeting based on time of day</span>
+          <span class="feat-chip">Streak + XP badges (fetched from backend)</span>
+          <span class="feat-chip">"Continue where you left off" card with progress bar</span>
+          <span class="feat-chip">Subject tiles (loaded from user profile)</span>
+          <span class="feat-chip">Global leaderboard rows</span>
+          <span class="feat-chip">Bottom nav bar (Home/Study/Focus/Stats/Groups)</span>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <div class="page-title">📚 Study Page <span class="page-file">study.html</span></div>
+        <div class="page-desc">Heart of the app. Chapter list with expandable AI-powered actions.</div>
+        <div class="feat-chips">
+          <span class="feat-chip">Subject tab switcher (OOP, Biology, Math, Chemistry)</span>
+          <span class="feat-chip">AI Study Plan card → opens plan generator modal</span>
+          <span class="feat-chip">Chapter list loaded from backend per subject</span>
+          <span class="feat-chip">Click chapter → expand to show: Notes, Flashcards, Quiz, Ask AI, Start Focus, Past Papers</span>
+          <span class="feat-chip">Each button sends a POST to backend → AI returns content → render in modal</span>
+          <span class="feat-chip">Completed chapters show green checkmark</span>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <div class="page-title">⏱️ Focus Page <span class="page-file">focus.html</span></div>
+        <div class="page-desc">Pomodoro timer. Timer countdown is pure JS — no backend needed.</div>
+        <div class="feat-chips">
+          <span class="feat-chip">Subject pill selector</span>
+          <span class="feat-chip">Circular SVG countdown timer (25 min default)</span>
+          <span class="feat-chip">Start / Pause / Reset buttons</span>
+          <span class="feat-chip">On session END → POST to backend (subject, duration) to save + earn XP</span>
+          <span class="feat-chip">Today's sessions list (GET from backend)</span>
+          <span class="feat-chip">XP counter updates after session saved</span>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <div class="page-title">📊 Stats Page <span class="page-file">stats.html</span></div>
+        <div class="page-desc">Analytics. Use Chart.js library for the bar graph.</div>
+        <div class="feat-chips">
+          <span class="feat-chip">Top stats cards: weekly hours, streak, quizzes</span>
+          <span class="feat-chip">Bar chart: daily study hours (Chart.js BarChart)</span>
+          <span class="feat-chip">Subject breakdown with coloured progress bars</span>
+          <span class="feat-chip">XP total + tier badge (Bronze/Silver/Gold/Platinum)</span>
+          <span class="feat-chip">All data GET from /api/stats/weekly</span>
+        </div>
+      </div>
+
+      <div class="page-card">
+        <div class="page-title">👥 Groups <span class="page-file">groups.html + group-detail.html</span></div>
+        <div class="page-desc">My Groups + Discover tabs. Group detail shows live activity + leaderboard.</div>
+        <div class="feat-chips">
+          <span class="feat-chip">Tab toggle: My Groups / Discover</span>
+          <span class="feat-chip">Motivation banner: "18 friends focused this hour"</span>
+          <span class="feat-chip">Search bar + filter chips (Education Level, Subject, Board)</span>
+          <span class="feat-chip">Group cards with Join / Preview / Leave buttons</span>
+          <span class="feat-chip">Group detail: description, member count, activity feed, subject bars, leaderboard (Weekly/Monthly/All-time tabs)</span>
+        </div>
+      </div>
+
+      <div class="sub-label">Firebase setup (your authentication code)</div>
+      <div class="code"><pre>
+<span class="cm">// js/firebase.js</span>
+<span class="kw">import</span> { initializeApp } <span class="kw">from</span> <span class="st">"https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js"</span>;
+<span class="kw">import</span> { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged }
+  <span class="kw">from</span> <span class="st">"https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js"</span>;
+
+<span class="kw">const</span> firebaseConfig = {
+  apiKey: <span class="st">"YOUR_FIREBASE_API_KEY"</span>,
+  authDomain: <span class="st">"edumate-app.firebaseapp.com"</span>,
+  projectId: <span class="st">"edumate-app"</span>
+};
+
+<span class="kw">const</span> app = initializeApp(firebaseConfig);
+<span class="kw">export const</span> auth = getAuth(app);
+<span class="kw">const</span> provider = <span class="kw">new</span> GoogleAuthProvider();
+
+<span class="cm">// Called when user clicks "Continue with Google"</span>
+<span class="kw">export async function</span> signInWithGoogle() {
+  <span class="kw">const</span> result = <span class="kw">await</span> signInWithPopup(auth, provider);
+  <span class="kw">const</span> token = <span class="kw">await</span> result.user.getIdToken();
+  <span class="cm">// Send token to C# backend — it verifies you are a real user</span>
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(<span class="st">"/api/auth/login"</span>, {
+    method: <span class="st">"POST"</span>,
+    headers: { <span class="st">"Authorization"</span>: <span class="st">`Bearer ${token}`</span> }
+  });
+  <span class="kw">const</span> data = <span class="kw">await</span> res.json();
+  <span class="kw">if</span> (data.isNewUser) window.location.href = <span class="st">"onboarding.html"</span>;
+  <span class="kw">else</span> window.location.href = <span class="st">"dashboard.html"</span>;
+}
+
+<span class="cm">// Reusable — get fresh token to attach to every API call</span>
+<span class="kw">export async function</span> getToken() {
+  <span class="kw">return</span> auth.currentUser?.getIdToken();
+}</pre></div>
+
+      <div class="sub-label">How to call the backend (api.js — centralise everything here)</div>
+      <div class="code"><pre>
+<span class="cm">// js/api.js</span>
+<span class="kw">import</span> { getToken } <span class="kw">from</span> <span class="st">"./firebase.js"</span>;
+
+<span class="kw">const</span> BASE = <span class="st">"https://edumate-api.azurewebsites.net/api"</span>;
+
+<span class="kw">async function</span> get(path) {
+  <span class="kw">const</span> token = <span class="kw">await</span> getToken();
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(BASE + path, {
+    headers: { <span class="st">"Authorization"</span>: <span class="st">`Bearer ${token}`</span> }
+  });
+  <span class="kw">return</span> res.json();
+}
+
+<span class="kw">async function</span> post(path, body) {
+  <span class="kw">const</span> token = <span class="kw">await</span> getToken();
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(BASE + path, {
+    method: <span class="st">"POST"</span>,
+    headers: { <span class="st">"Content-Type"</span>: <span class="st">"application/json"</span>, <span class="st">"Authorization"</span>: <span class="st">`Bearer ${token}`</span> },
+    body: JSON.stringify(body)
+  });
+  <span class="kw">return</span> res.json();
+}
+
+<span class="cm">// Use like this in each page's JS file:</span>
+<span class="kw">export const</span> getDashboard   = () => get(<span class="st">"/dashboard"</span>);
+<span class="kw">export const</span> getChapters    = (subject) => get(<span class="st">`/study/chapters/${subject}`</span>);
+<span class="kw">export const</span> getWeeklyStats  = () => get(<span class="st">"/stats/weekly"</span>);
+<span class="kw">export const</span> getMyGroups     = () => get(<span class="st">"/groups/mine"</span>);
+<span class="kw">export const</span> getGroupDetail  = (id) => get(<span class="st">`/groups/${id}`</span>);
+<span class="kw">export const</span> saveFocusSession = (data) => post(<span class="st">"/focus/session"</span>, data);
+<span class="kw">export const</span> generateNotes    = (subject, chapter) => post(<span class="st">"/ai/notes"</span>, { subject, chapter });
+<span class="kw">export const</span> generateQuiz     = (subject, chapter) => post(<span class="st">"/ai/quiz"</span>, { subject, chapter });
+<span class="kw">export const</span> generateFlashcards = (chapter) => post(<span class="st">"/ai/flashcards"</span>, { chapter });
+<span class="kw">export const</span> askTutor         = (question, subject) => post(<span class="st">"/ai/ask"</span>, { question, subject });
+<span class="kw">export const</span> generateStudyPlan = (subject, chapters, hours) =>
+  post(<span class="st">"/ai/study-plan"</span>, { subject, chapters, hoursPerDay: hours });</pre></div>
+
+      <div class="info">
+        <strong>Chart.js for Stats page:</strong> Add <code style="background:var(--surface3);padding:1px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:11px;">&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</code> in stats.html. It handles the bar chart with minimal code.
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LARAIB ═══ -->
+<section id="laraib">
+  <div class="sec-hdr">
+    <span class="sec-num">03</span>
+    <div class="sec-line"></div>
+    <h2 class="sec-title col-l">Laraib — Database</h2>
+  </div>
+
+  <div class="member member-l">
+    <div class="m-header">
+      <div class="m-avatar av-l">L</div>
+      <div class="m-info">
+        <div class="m-name col-l">Laraib</div>
+        <div class="m-role">Database Designer · SQL Server · T-SQL</div>
+        <div class="tags">
+          <span class="tag tag-l">SQL Server</span>
+          <span class="tag tag-l">T-SQL</span>
+          <span class="tag tag-l">Stored Procedures</span>
+          <span class="tag tag-l">Views</span>
+          <span class="tag tag-l">Triggers</span>
+        </div>
+      </div>
+    </div>
+    <div class="m-body">
+
+      <div class="sub-label">Tool to use</div>
+      <div class="info success">
+        <strong>SQL Server Management Studio (SSMS)</strong> — free, download from Microsoft. You create all tables, procedures, and views here. Muqaddas connects her C# backend to your database using a connection string you give her.
+      </div>
+
+      <div class="sub-label">All tables to create</div>
+      <div class="db-grid">
+        <div class="db-tbl">
+          <div class="db-tbl-head">Users</div>
+          <div class="db-tbl-body">
+            <div class="db-col"><span class="pk">UserID</span><span class="dt">INT PK</span></div>
+            <div class="db-col">FirebaseUID<span class="dt">NVARCHAR(128)</span></div>
+            <div class="db-col">Name<span class="dt">NVARCHAR(100)</span></div>
+            <div class="db-col">Email<span class="dt">NVARCHAR(200)</span></div>
+            <div class="db-col">EducationLevel<span class="dt">NVARCHAR(50)</span></div>
+            <div class="db-col">ProgrammingLang<span class="dt">NVARCHAR(50)</span></div>
+            <div class="db-col">XP<span class="dt">INT DEFAULT 0</span></div>
+            <div class="db-col">Streak<span class="dt">INT DEFAULT 0</span></div>
+            <div class="db-col">LastLoginDate<span class="dt">DATE</span></div>
+            <div class="db-col">CreatedAt<span class="dt">DATETIME</span></div>
+          </div>
+        </div>
+        <div class="db-tbl">
+          <div class="db-tbl-head">UserSubjects</div>
+          <div class="db-tbl-body">
+            <div class="db-col"><span class="pk">ID</span><span class="dt">INT PK</span></div>
+            <div class="db-col"><span class="fk">UserID</span><span class="dt">INT FK</span></div>
+            <div class="db-col">SubjectName<span class="dt">NVARCHAR(100)</span></div>
+            <div class="db-col">ProgressPercent<span class="dt">DECIMAL(5,2)</span></div>
+            <div class="db-col">LastStudied<span class="dt">DATETIME</span></div>
+          </div>
+        </div>
+        <div class="db-tbl">
+          <div class="db-tbl-head">Chapters</div>
+          <div class="db-tbl-body">
+            <div class="db-col"><span class="pk">ChapterID</span><span class="dt">INT PK</span></div>
+            <div class="db-col">SubjectName<span class="dt">NVARCHAR(100)</span></div>
+            <div class="db-col">EducationLevel<span class="dt">NVARCHAR(50)</span></div>
+            <div class="db-col">ChapterNumber<span class="dt">INT</span></div>
+            <div class="db-col">Title<span class="dt">NVARCHAR(200)</span></div>
+            <div class="db-col">TopicCount<span class="dt">INT</span></div>
+          </div>
+        </div>
+        <div class="db-tbl">
+          <div class="db-tbl-head">UserChapterProgress</div>
+          <div class="db-tbl-body">
+            <div class="db-col"><span class="pk">ID</span><span class="dt">INT PK</span></div>
+            <div class="db-col"><span class="fk">UserID</span><span class="dt">INT FK</span></div>
+            <div class="db-col"><span class="fk">ChapterID</span><span class="dt">INT FK</span></div>
+            <div class="db-col">IsCompleted<span class="dt">BIT</span></div>
+            <div class="db-col">CurrentPhase<span class="dt">NVARCHAR(50)</span></div>
+            <div class="db-col">CompletedAt<span class="dt">DATETIME</span></div>
+          </div>
+        </div>
+        <div class="db-tbl">
+          <div class="db-tbl-head">FocusSessions</div>
+          <div class="db-tbl-body">
+            <div class="db-col"><span class="pk">SessionID</span><span class="dt">INT PK</span></div>
+            <div class="db-col"><span class="fk">UserID</span><span class="dt">INT FK</span></div>
+            <div class="db-col">Subject<span class="dt">NVARCHAR(100)</span></div>
+            <div class="db-col">StartTime<span class="dt">DATETIME</span></div>
+            <div class="db-col">EndTime<span class="dt">DATETIME</span></div>
+            <div class="db-col">DurationMins<span class="dt">INT</span></div>
+            <div class="db-col">XPEarned<span class="dt">INT</span></div>
+          </div>
+        </div>
+        <div class="db-tbl">
+          <div class="db-tbl-head">QuizAttempts</div>
+          <div class="db-tbl-body">
+            <div class="db-col"><span class="pk">AttemptID</span><span class="dt">INT PK</span></div>
+            <div class="db-col"><span class="fk">UserID</span><span class="dt">INT FK</span></div>
+            <div class="db-col"><span class="fk">ChapterID</span><span class="dt">INT FK</span></div>
+            <div class="db-col">Score<span class="dt">INT</span></div>
+            <div class="db-col">TotalQuestions<span class="dt">INT</span></div>
+            <div class="db-col">XPEarned<span class="dt">INT</span></div>
+            <div class="db-col">AttemptedAt<span class="dt">DATETIME</span></div>
+          </div>
+        </div>
+        <div class="db-tbl">
+          <div class="db-tbl-head">Groups</div>
+          <div class="db-tbl-body">
+            <div class="db-col"><span class="pk">GroupID</span><span class="dt">INT PK</span></div>
+            <div class="db-col">Name<span class="dt">NVARCHAR(150)</span></div>
+            <div class="db-col">Subject<span class="dt">NVARCHAR(100)</span></div>
+            <div class="db-col">EducationLevel<span class="dt">NVARCHAR(50)</span></div>
+            <div class="db-col">IsPublic<span class="dt">BIT</span></div>
+            <div class="db-col">MemberCount<span class="dt">INT</span></div>
+            <div class="db-col">WeeklyHours<span class="dt">DECIMAL(8,1)</span></div>
+          </div>
+        </div>
+        <div class="db-tbl">
+          <div class="db-tbl-head">GroupMembers</div>
+          <div class="db-tbl-body">
+            <div class="db-col"><span class="pk">ID</span><span class="dt">INT PK</span></div>
+            <div class="db-col"><span class="fk">GroupID</span><span class="dt">INT FK</span></div>
+            <div class="db-col"><span class="fk">UserID</span><span class="dt">INT FK</span></div>
+            <div class="db-col">JoinedAt<span class="dt">DATETIME</span></div>
+            <div class="db-col">WeeklyXP<span class="dt">INT DEFAULT 0</span></div>
+            <div class="db-col">GroupRank<span class="dt">INT</span></div>
+          </div>
+        </div>
+        <div class="db-tbl">
+          <div class="db-tbl-head">StudyPlans</div>
+          <div class="db-tbl-body">
+            <div class="db-col"><span class="pk">PlanID</span><span class="dt">INT PK</span></div>
+            <div class="db-col"><span class="fk">UserID</span><span class="dt">INT FK</span></div>
+            <div class="db-col">Subject<span class="dt">NVARCHAR(100)</span></div>
+            <div class="db-col">HoursPerDay<span class="dt">INT</span></div>
+            <div class="db-col">PlanJSON<span class="dt">NVARCHAR(MAX)</span></div>
+            <div class="db-col">CreatedAt<span class="dt">DATETIME</span></div>
+          </div>
+        </div>
+        <div class="db-tbl">
+          <div class="db-tbl-head">ActivityFeed</div>
+          <div class="db-tbl-body">
+            <div class="db-col"><span class="pk">FeedID</span><span class="dt">INT PK</span></div>
+            <div class="db-col"><span class="fk">GroupID</span><span class="dt">INT FK</span></div>
+            <div class="db-col"><span class="fk">UserID</span><span class="dt">INT FK</span></div>
+            <div class="db-col">ActionText<span class="dt">NVARCHAR(300)</span></div>
+            <div class="db-col">CreatedAt<span class="dt">DATETIME</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-label">Key stored procedures to write</div>
+      <ul class="task-list">
+        <li class="task-item"><span class="task-icon">📝</span><div class="task-text"><strong>sp_CreateOrUpdateUser</strong><span>Called on login. Inserts new user or updates LastLoginDate if already exists (match by FirebaseUID).</span></div></li>
+        <li class="task-item"><span class="task-icon">🔥</span><div class="task-text"><strong>sp_UpdateStreak</strong><span>Checks if LastLoginDate was yesterday → Streak+1. If missed a day → Streak = 1. If same day → no change.</span></div></li>
+        <li class="task-item"><span class="task-icon">⚡</span><div class="task-text"><strong>sp_AddXP</strong><span>Takes @UserID and @Amount. Adds to Users.XP. Called after focus session, quiz completion, daily login.</span></div></li>
+        <li class="task-item"><span class="task-icon">📊</span><div class="task-text"><strong>sp_GetWeeklyStats</strong><span>Returns SUM of DurationMins per day this week from FocusSessions, total quizzes, subject breakdown — for one UserID.</span></div></li>
+        <li class="task-item"><span class="task-icon">🏆</span><div class="task-text"><strong>sp_GetLeaderboard</strong><span>Uses RANK() OVER (ORDER BY XP DESC) to return top 20 users with name and XP.</span></div></li>
+        <li class="task-item"><span class="task-icon">👥</span><div class="task-text"><strong>sp_GetGroupLeaderboard</strong><span>Returns members of a group ranked by WeeklyXP. Resets every Monday (use a scheduled job or trigger).</span></div></li>
+        <li class="task-item"><span class="task-icon">🔴</span><div class="task-text"><strong>sp_GetFocusedNowCount</strong><span>Counts FocusSessions where EndTime IS NULL (active session) or started within the last hour — for the "18 friends focused" feature.</span></div></li>
+      </ul>
+
+      <div class="sub-label">Leaderboard view example (T-SQL)</div>
+      <div class="code"><pre>
+<span class="cm">-- Global leaderboard VIEW — Muqaddas queries this from C#</span>
+<span class="kw">CREATE VIEW</span> vw_GlobalLeaderboard <span class="kw">AS</span>
+<span class="kw">SELECT</span>
+    RANK() <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> u.XP <span class="kw">DESC</span>) <span class="kw">AS</span> Rank,
+    u.Name,
+    u.XP,
+    u.Streak,
+    ISNULL((<span class="kw">SELECT</span> SUM(DurationMins) / <span class="num">60.0</span>
+             <span class="kw">FROM</span> FocusSessions fs
+             <span class="kw">WHERE</span> fs.UserID = u.UserID), <span class="num">0</span>) <span class="kw">AS</span> TotalFocusHours
+<span class="kw">FROM</span> Users u;
+
+<span class="cm">-- Streak update procedure</span>
+<span class="kw">CREATE PROCEDURE</span> sp_UpdateStreak @UserID <span class="ty">INT</span>
+<span class="kw">AS BEGIN</span>
+    <span class="kw">DECLARE</span> @LastLogin <span class="ty">DATE</span> = (<span class="kw">SELECT</span> LastLoginDate <span class="kw">FROM</span> Users <span class="kw">WHERE</span> UserID = @UserID);
+    <span class="kw">IF</span> @LastLogin = DATEADD(<span class="ty">DAY</span>, -<span class="num">1</span>, CAST(GETDATE() <span class="kw">AS</span> <span class="ty">DATE</span>))
+        <span class="kw">UPDATE</span> Users <span class="kw">SET</span> Streak = Streak + <span class="num">1</span> <span class="kw">WHERE</span> UserID = @UserID;
+    <span class="kw">ELSE IF</span> @LastLogin &lt; DATEADD(<span class="ty">DAY</span>, -<span class="num">1</span>, CAST(GETDATE() <span class="kw">AS</span> <span class="ty">DATE</span>))
+        <span class="kw">UPDATE</span> Users <span class="kw">SET</span> Streak = <span class="num">1</span> <span class="kw">WHERE</span> UserID = @UserID;
+    <span class="kw">UPDATE</span> Users <span class="kw">SET</span> LastLoginDate = CAST(GETDATE() <span class="kw">AS</span> <span class="ty">DATE</span>) <span class="kw">WHERE</span> UserID = @UserID;
+<span class="kw">END</span></pre></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MUQADDAS ═══ -->
+<section id="muqaddas">
+  <div class="sec-hdr">
+    <span class="sec-num">04</span>
+    <div class="sec-line"></div>
+    <h2 class="sec-title col-m">Muqaddas — Backend</h2>
+  </div>
+
+  <div class="member member-m">
+    <div class="m-header">
+      <div class="m-avatar av-m">M</div>
+      <div class="m-info">
+        <div class="m-name col-m">Muqaddas</div>
+        <div class="m-role">Backend Developer · ASP.NET Core Web API · C# OOP</div>
+        <div class="tags">
+          <span class="tag tag-m">C# OOP</span>
+          <span class="tag tag-m">ASP.NET Core</span>
+          <span class="tag tag-m">REST API</span>
+          <span class="tag tag-m">Entity Framework Core</span>
+          <span class="tag tag-m">Firebase JWT</span>
+        </div>
+      </div>
+    </div>
+    <div class="m-body">
+
+      <div class="sub-label">What you are building</div>
+      <div class="info">
+        <strong>A REST API</strong> — a set of URLs (endpoints) Ayesha's frontend calls. You receive requests, run C# business logic, read/write Laraib's SQL database, call Khalida's AI module when needed, and return JSON responses. You are the glue that connects all four parts.
+      </div>
+
+      <div class="sub-label">IDE to use</div>
+      <div class="info success">
+        <strong>Visual Studio 2022 Community</strong> (free) → New Project → "ASP.NET Core Web API" → .NET 8. This is the standard tool. Run with IIS Express during development.
+      </div>
+
+      <div class="sub-label">C# project structure (OOP architecture)</div>
+      <div class="code"><pre>
+EduMate.API/
+├── Controllers/          <span class="cm">← Receive HTTP requests, return JSON</span>
+│   ├── AuthController.cs
+│   ├── DashboardController.cs
+│   ├── StudyController.cs
+│   ├── FocusController.cs
+│   ├── StatsController.cs
+│   ├── AIController.cs
+│   └── GroupsController.cs
+│
+├── Models/               <span class="cm">← C# classes matching DB tables (OOP)</span>
+│   ├── User.cs
+│   ├── FocusSession.cs
+│   ├── Chapter.cs
+│   ├── Group.cs
+│   └── StudyPlan.cs
+│
+├── Services/             <span class="cm">← Business logic classes (OOP)</span>
+│   ├── Interfaces/
+│   │   ├── IUserService.cs
+│   │   ├── IStudyService.cs
+│   │   └── IAIService.cs
+│   ├── UserService.cs
+│   ├── XPService.cs      <span class="cm">← XP calculation, tier logic</span>
+│   ├── StudyService.cs
+│   ├── FocusService.cs
+│   └── GroupService.cs
+│
+├── Repositories/         <span class="cm">← Database query classes (OOP)</span>
+│   ├── UserRepository.cs
+│   ├── StudyRepository.cs
+│   ├── FocusRepository.cs
+│   └── GroupRepository.cs
+│
+├── DTOs/                 <span class="cm">← Shapes of JSON sent/received</span>
+│   ├── DashboardResponseDTO.cs
+│   ├── FocusSessionDTO.cs
+│   └── StudyPlanRequestDTO.cs
+│
+└── Program.cs            <span class="cm">← App startup, CORS, Firebase auth setup</span></pre></div>
+
+      <div class="sub-label">All API endpoints to build</div>
+
+      <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;margin:16px 0 8px;text-transform:uppercase;">Auth</p>
+      <div class="ep-list" style="margin-bottom:16px;">
+        <div class="ep"><span class="method POST">POST</span><span class="ep-path">/api/auth/login</span><span class="ep-note">Verify Firebase token, create user if new, return { isNewUser, userId }</span></div>
+        <div class="ep"><span class="method POST">POST</span><span class="ep-path">/api/auth/onboarding</span><span class="ep-note">Save education level, subjects, programming language for user</span></div>
+      </div>
+
+      <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;margin:16px 0 8px;text-transform:uppercase;">Dashboard</p>
+      <div class="ep-list" style="margin-bottom:16px;">
+        <div class="ep"><span class="method GET">GET</span><span class="ep-path">/api/dashboard</span><span class="ep-note">Returns streak, XP, subjects, last studied chapter, leaderboard top 5</span></div>
+        <div class="ep"><span class="method GET">GET</span><span class="ep-path">/api/leaderboard</span><span class="ep-note">Returns top 20 users by XP (queries vw_GlobalLeaderboard)</span></div>
+      </div>
+
+      <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;margin:16px 0 8px;text-transform:uppercase;">Study</p>
+      <div class="ep-list" style="margin-bottom:16px;">
+        <div class="ep"><span class="method GET">GET</span><span class="ep-path">/api/study/chapters/{subject}</span><span class="ep-note">Returns chapter list with topics and user's completion status</span></div>
+        <div class="ep"><span class="method PUT">PUT</span><span class="ep-path">/api/study/progress</span><span class="ep-note">Updates chapter phase (Definitions/Notes/Quiz/Flashcards/etc.)</span></div>
+      </div>
+
+      <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;margin:16px 0 8px;text-transform:uppercase;">AI (calls Khalida's AIService)</p>
+      <div class="ep-list" style="margin-bottom:16px;">
+        <div class="ep"><span class="method POST">POST</span><span class="ep-path">/api/ai/study-plan</span><span class="ep-note">{ subject, chapters[], hoursPerDay } → calls AIService.GenerateStudyPlan → saves to DB → returns roadmap</span></div>
+        <div class="ep"><span class="method POST">POST</span><span class="ep-path">/api/ai/notes</span><span class="ep-note">{ subject, chapter } → calls AIService.GenerateNotes → returns markdown notes</span></div>
+        <div class="ep"><span class="method POST">POST</span><span class="ep-path">/api/ai/quiz</span><span class="ep-note">{ subject, chapter } → calls AIService.GenerateQuiz → saves attempt → returns MCQ array</span></div>
+        <div class="ep"><span class="method POST">POST</span><span class="ep-path">/api/ai/flashcards</span><span class="ep-note">{ chapter } → calls AIService.GenerateFlashcards → returns flashcard array</span></div>
+        <div class="ep"><span class="method POST">POST</span><span class="ep-path">/api/ai/ask</span><span class="ep-note">{ question, subject, language } → calls AIService.AskTutor → returns AI answer</span></div>
+      </div>
+
+      <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;margin:16px 0 8px;text-transform:uppercase;">Focus</p>
+      <div class="ep-list" style="margin-bottom:16px;">
+        <div class="ep"><span class="method POST">POST</span><span class="ep-path">/api/focus/session</span><span class="ep-note">Save completed session, award XP (+50), update streak → return { xpEarned, newStreak }</span></div>
+        <div class="ep"><span class="method GET">GET</span><span class="ep-path">/api/focus/today</span><span class="ep-note">Return today's sessions for current user</span></div>
+      </div>
+
+      <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;margin:16px 0 8px;text-transform:uppercase;">Stats</p>
+      <div class="ep-list" style="margin-bottom:16px;">
+        <div class="ep"><span class="method GET">GET</span><span class="ep-path">/api/stats/weekly</span><span class="ep-note">Return weekly hours, daily breakdown array, quiz count, subject split % for charts</span></div>
+        <div class="ep"><span class="method GET">GET</span><span class="ep-path">/api/stats/xp</span><span class="ep-note">Return XP total, current tier, XP needed for next tier</span></div>
+      </div>
+
+      <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;margin:16px 0 8px;text-transform:uppercase;">Groups</p>
+      <div class="ep-list" style="margin-bottom:16px;">
+        <div class="ep"><span class="method GET">GET</span><span class="ep-path">/api/groups/mine</span><span class="ep-note">Return joined groups with live member count + user's rank</span></div>
+        <div class="ep"><span class="method GET">GET</span><span class="ep-path">/api/groups/discover</span><span class="ep-note">Return recommended groups filtered by user's education level + subjects</span></div>
+        <div class="ep"><span class="method POST">POST</span><span class="ep-path">/api/groups/join/{groupId}</span><span class="ep-note">Add user to GroupMembers table</span></div>
+        <div class="ep"><span class="method GET">GET</span><span class="ep-path">/api/groups/{groupId}</span><span class="ep-note">Return group detail: description, members, activity feed, leaderboard, subject stats</span></div>
+        <div class="ep"><span class="method GET">GET</span><span class="ep-path">/api/groups/focused-now</span><span class="ep-note">Return count of users in active focus sessions (for "18 friends focused" banner)</span></div>
+      </div>
+
+      <div class="sub-label">Example controller showing OOP pattern</div>
+      <div class="code"><pre>
+<span class="cm">// Controllers/FocusController.cs</span>
+[<span class="ty">ApiController</span>]
+[<span class="ty">Route</span>(<span class="st">"api/focus"</span>)]
+[<span class="ty">Authorize</span>]  <span class="cm">← All routes require valid Firebase token</span>
+<span class="kw">public class</span> <span class="ty">FocusController</span> : <span class="ty">ControllerBase</span>
+{
+    <span class="kw">private readonly</span> <span class="ty">IFocusService</span> _focusService;   <span class="cm">← Dependency injection (OOP)</span>
+
+    <span class="kw">public</span> <span class="fn">FocusController</span>(<span class="ty">IFocusService</span> focusService)
+    {
+        _focusService = focusService;
+    }
+
+    [<span class="ty">HttpPost</span>(<span class="st">"session"</span>)]
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">IActionResult</span>&gt; <span class="fn">SaveSession</span>([<span class="ty">FromBody</span>] <span class="ty">FocusSessionDTO</span> dto)
+    {
+        <span class="kw">var</span> userId = <span class="fn">GetUserIdFromToken</span>();  <span class="cm">← extract from Firebase JWT</span>
+        <span class="kw">var</span> result = <span class="kw">await</span> _focusService.<span class="fn">SaveSessionAsync</span>(userId, dto);
+        <span class="kw">return</span> <span class="fn">Ok</span>(result);  <span class="cm">← returns { xpEarned: 50, newStreak: 13 }</span>
+    }
+}
+
+<span class="cm">// Services/FocusService.cs — business logic</span>
+<span class="kw">public class</span> <span class="ty">FocusService</span> : <span class="ty">IFocusService</span>
+{
+    <span class="kw">private readonly</span> <span class="ty">IFocusRepository</span> _repo;
+    <span class="kw">private readonly</span> <span class="ty">IXPService</span> _xpService;
+
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">SessionResultDTO</span>&gt; <span class="fn">SaveSessionAsync</span>(<span class="ty">int</span> userId, <span class="ty">FocusSessionDTO</span> dto)
+    {
+        <span class="kw">await</span> _repo.<span class="fn">SaveAsync</span>(userId, dto);
+        <span class="kw">int</span> xp = <span class="kw">await</span> _xpService.<span class="fn">AwardXPAsync</span>(userId, <span class="num">50</span>);
+        <span class="kw">int</span> streak = <span class="kw">await</span> _xpService.<span class="fn">UpdateStreakAsync</span>(userId);
+        <span class="kw">return new</span> <span class="ty">SessionResultDTO</span> { XPEarned = xp, NewStreak = streak };
+    }
+}</pre></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KHALIDA ═══ -->
+<section id="khalida">
+  <div class="sec-hdr">
+    <span class="sec-num">05</span>
+    <div class="sec-line"></div>
+    <h2 class="sec-title col-k">Khalida — AI Integration</h2>
+  </div>
+
+  <div class="member member-k">
+    <div class="m-header">
+      <div class="m-avatar av-k">K</div>
+      <div class="m-info">
+        <div class="m-name col-k">Khalida</div>
+        <div class="m-role">AI Integration Developer · Gemini API · Prompt Engineer</div>
+        <div class="tags">
+          <span class="tag tag-k">Google Gemini API</span>
+          <span class="tag tag-k">Prompt Engineering</span>
+          <span class="tag tag-k">C# HttpClient</span>
+          <span class="tag tag-k">JSON Parsing</span>
+        </div>
+      </div>
+    </div>
+    <div class="m-body">
+
+      <div class="sub-label">Which AI API to use</div>
+      <div class="info warn">
+        <strong>Use Google Gemini API — gemini-1.5-flash model.</strong> It is completely free with a generous daily quota — perfect for a uni project. Get your API key at <strong>aistudio.google.com</strong> → Sign in with Google → Create API key. No credit card needed.
+      </div>
+
+      <div class="sub-label">Your role</div>
+      <div class="info">
+        You write one C# class: <strong>AIService.cs</strong>, which Muqaddas includes in her backend project. Every time the frontend needs AI content (study plan, notes, quiz, flashcards, tutor chat), Muqaddas calls your methods. <strong>You are the intelligence of the entire app.</strong>
+      </div>
+
+      <div class="sub-label">Your complete AIService.cs class</div>
+      <div class="code"><pre>
+<span class="cm">// Services/AIService.cs — Khalida writes and owns this file</span>
+<span class="kw">public class</span> <span class="ty">AIService</span> : <span class="ty">IAIService</span>
+{
+    <span class="kw">private readonly</span> <span class="ty">HttpClient</span> _http;
+    <span class="kw">private const string</span> KEY = <span class="st">"YOUR_GEMINI_API_KEY"</span>;
+    <span class="kw">private const string</span> URL = <span class="st">"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"</span>;
+
+    <span class="kw">private async</span> <span class="ty">Task</span>&lt;<span class="ty">string</span>&gt; <span class="fn">Ask</span>(<span class="ty">string</span> prompt)
+    {
+        <span class="kw">var</span> body = <span class="kw">new</span> {
+            contents = <span class="kw">new</span>[] {
+                <span class="kw">new</span> { parts = <span class="kw">new</span>[] { <span class="kw">new</span> { text = prompt } } }
+            }
+        };
+        <span class="kw">var</span> res  = <span class="kw">await</span> _http.PostAsJsonAsync(<span class="st">$"{URL}?key={KEY}"</span>, body);
+        <span class="kw">var</span> data = <span class="kw">await</span> res.Content.ReadFromJsonAsync&lt;<span class="ty">GeminiResponse</span>&gt;();
+        <span class="kw">return</span> data.candidates[<span class="num">0</span>].content.parts[<span class="num">0</span>].text;
+    }
+
+    <span class="cm">// ── 1. STUDY PLAN ──</span>
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">string</span>&gt; <span class="fn">GenerateStudyPlan</span>(<span class="ty">string</span> subject, <span class="ty">string[]</span> chapters, <span class="ty">int</span> hoursPerDay)
+    {
+        <span class="kw">var</span> p = <span class="st">$@"You are an expert tutor for Pakistani students.
+Create a detailed study roadmap for: {subject}
+Chapters: {string.Join(", ", chapters)}
+Available: {hoursPerDay} hours/day
+Structure as 6 locked phases: Definitions, Notes, Quiz, Flashcards, Past Papers, Revision.
+Each phase unlocks only after the previous is complete.
+Return JSON: {{ phases: [{{ name, description, estimatedDays, tasks[] }}], dailySchedule: [] }}"</span>;
+        <span class="kw">return await</span> <span class="fn">Ask</span>(p);
+    }
+
+    <span class="cm">// ── 2. NOTES ──</span>
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">string</span>&gt; <span class="fn">GenerateNotes</span>(<span class="ty">string</span> subject, <span class="ty">string</span> chapter, <span class="ty">string</span> level, <span class="ty">string</span> language = <span class="st">""</span>)
+    {
+        <span class="kw">var</span> langNote = <span class="ty">string</span>.IsNullOrEmpty(language) ? <span class="st">""</span> : <span class="st">$"The student uses {language}. Include {language} code examples where relevant."</span>;
+        <span class="kw">var</span> p = <span class="st">$"Write simplified study notes for '{chapter}' in {subject} for a {level} student in Pakistan. {langNote} Use clear headings, bullet points, key terms bolded, and 1-2 examples."</span>;
+        <span class="kw">return await</span> <span class="fn">Ask</span>(p);
+    }
+
+    <span class="cm">// ── 3. QUIZ ──</span>
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">string</span>&gt; <span class="fn">GenerateQuiz</span>(<span class="ty">string</span> chapter, <span class="ty">string</span> subject)
+    {
+        <span class="kw">var</span> p = <span class="st">$"Create 5 MCQ questions for '{chapter}' in {subject}. Return ONLY a JSON array: [{{ question, options: {{ A, B, C, D }}, correctAnswer, explanation }}]"</span>;
+        <span class="kw">return await</span> <span class="fn">Ask</span>(p);
+    }
+
+    <span class="cm">// ── 4. FLASHCARDS ──</span>
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">string</span>&gt; <span class="fn">GenerateFlashcards</span>(<span class="ty">string</span> chapter)
+    {
+        <span class="kw">var</span> p = <span class="st">$"Create 10 flashcards for '{chapter}'. Return ONLY a JSON array: [{{ front: 'term or question', back: 'definition or answer' }}]"</span>;
+        <span class="kw">return await</span> <span class="fn">Ask</span>(p);
+    }
+
+    <span class="cm">// ── 5. AI TUTOR ──</span>
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">string</span>&gt; <span class="fn">AskTutor</span>(<span class="ty">string</span> question, <span class="ty">string</span> subject, <span class="ty">string</span> language = <span class="st">""</span>)
+    {
+        <span class="kw">var</span> ctx = <span class="ty">string</span>.IsNullOrEmpty(language)
+            ? <span class="st">$"The student is studying {subject}."</span>
+            : <span class="st">$"The student is studying {subject} using {language}. Provide {language} code examples when relevant."</span>;
+        <span class="kw">var</span> p = <span class="st">$"You are a friendly, clear tutor. {ctx} Answer this question: {question}"</span>;
+        <span class="kw">return await</span> <span class="fn">Ask</span>(p);
+    }
+}</pre></div>
+
+      <div class="sub-label">The 5 AI features you own</div>
+
+      <div class="ai-feature">
+        <div class="ai-f-head"><span>🗺️</span><div class="ai-f-title">Study Plan Generator</div></div>
+        <div class="ai-f-body">Triggered when user clicks "Generate Study Plan" on the Study page. Takes <strong>subject + selected chapters + hours per day</strong>. Returns a 6-phase locked roadmap: Definitions → Notes → Quiz → Flashcards → Past Papers → Revision — each phase unlocking after the previous is completed. This is the most impressive AI feature in the app.</div>
+      </div>
+
+      <div class="ai-feature">
+        <div class="ai-f-head"><span>📝</span><div class="ai-f-title">Notes Generator</div></div>
+        <div class="ai-f-body">Triggered when user clicks "Notes" inside a chapter. Takes <strong>chapter name + subject + education level + language (if coding subject)</strong>. Returns simplified, student-friendly notes with headings and bullet points. If subject is OOP with C#, notes include C# code examples automatically.</div>
+      </div>
+
+      <div class="ai-feature">
+        <div class="ai-f-head"><span>🧠</span><div class="ai-f-title">Quiz Generator</div></div>
+        <div class="ai-f-body">Triggered when user clicks "Quiz" in a chapter. Takes <strong>chapter + subject</strong>. Returns <strong>5 MCQ questions as a JSON array</strong> with options A–D, the correct answer, and an explanation. Ayesha renders these as interactive clickable quiz cards. Score is saved to the database (Laraib's QuizAttempts table).</div>
+      </div>
+
+      <div class="ai-feature">
+        <div class="ai-f-head"><span>🃏</span><div class="ai-f-title">Flashcard Generator</div></div>
+        <div class="ai-f-body">Triggered when user clicks "Flashcards" in a chapter. Takes <strong>chapter name</strong>. Returns <strong>10 flashcard pairs as a JSON array</strong> (front = term/question, back = definition/answer). Ayesha renders them as flippable cards with a CSS flip animation.</div>
+      </div>
+
+      <div class="ai-feature">
+        <div class="ai-f-head"><span>💬</span><div class="ai-f-title">AI Tutor Chat (Ask AI)</div></div>
+        <div class="ai-f-body">Triggered when user clicks "Ask AI" in a chapter. Takes <strong>user's typed question + subject + programming language</strong>. Returns a clear explanation. If OOP with C# → includes C# code. If Biology → includes mnemonics and examples. This is the chat assistant that feels like a personal tutor.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT CONNECTS ═══ -->
+<section id="connect">
+  <div class="sec-hdr">
+    <span class="sec-num">06</span>
+    <div class="sec-line"></div>
+    <h2 class="sec-title">How Everything Connects</h2>
+  </div>
+
+  <div class="info"><strong>Complete example: User clicks "Quiz" on Chapter 2 — Classes & Objects (OOP with C#)</strong></div>
+
+  <div style="display:flex;flex-direction:column;gap:8px;margin:16px 0 32px;">
+    <div class="flow">
+      <span class="flow-box t-a">1 · Ayesha — study.js</span>
+      <span class="flow-arr">→</span>
+      <span style="font-size:13px;color:var(--muted2);">User clicks "Quiz" button. Calls generateQuiz("OOP", "Classes & Objects")</span>
+    </div>
+    <div class="flow">
+      <span class="flow-box t-a">2 · api.js</span>
+      <span class="flow-arr">→</span>
+      <span style="font-size:13px;color:var(--muted2);">fetch POST /api/ai/quiz with Firebase token in Authorization header</span>
+    </div>
+    <div class="flow">
+      <span class="flow-box t-m">3 · Muqaddas — AIController.cs</span>
+      <span class="flow-arr">→</span>
+      <span style="font-size:13px;color:var(--muted2);">Receives request, validates Firebase token, extracts UserID from JWT</span>
+    </div>
+    <div class="flow">
+      <span class="flow-box t-m">4 · StudyService.cs</span>
+      <span class="flow-arr">→</span>
+      <span style="font-size:13px;color:var(--muted2);">Calls AIService.GenerateQuiz("Classes & Objects", "OOP")</span>
+    </div>
+    <div class="flow">
+      <span class="flow-box t-k">5 · Khalida — AIService.cs</span>
+      <span class="flow-arr">→</span>
+      <span style="font-size:13px;color:var(--muted2);">Builds the Gemini prompt, calls Gemini API, gets back 5 MCQ JSON array</span>
+    </div>
+    <div class="flow">
+      <span class="flow-box t-l">6 · Laraib — QuizAttempts table</span>
+      <span class="flow-arr">→</span>
+      <span style="font-size:13px;color:var(--muted2);">QuizRepository inserts a new attempt row for this user (Score saved after user answers)</span>
+    </div>
+    <div class="flow">
+      <span class="flow-box t-a">7 · Back to Ayesha</span>
+      <span class="flow-arr">→</span>
+      <span style="font-size:13px;color:var(--muted2);">study.js receives the JSON quiz, renders 5 interactive MCQ cards, user taps answers</span>
+    </div>
+  </div>
+
+  <div class="info success">
+    <strong>Key rule for integration:</strong> Muqaddas and Ayesha agree on the exact JSON shape (field names) for every API response before building. Muqaddas and Laraib agree on the connection string. Muqaddas and Khalida share the AIService interface (IAIService.cs) so both can work independently and plug in at the end.
+  </div>
+</section>
+
+<!-- ═══ PUBLISHING ═══ -->
+<section id="publish">
+  <div class="sec-hdr">
+    <span class="sec-num">07</span>
+    <div class="sec-line"></div>
+    <h2 class="sec-title">Publishing EduMate</h2>
+  </div>
+
+  <div class="info warn">
+    <strong>EduMate is a Web App</strong> — users open it in a browser on any device (phone, laptop). No app store needed. Two things to deploy: Ayesha's frontend files, and Muqaddas's C# API + Laraib's database.
+  </div>
+
+  <div class="sub-label" style="margin-top:24px;">Part 1 — Deploy the Frontend (Ayesha)</div>
+  <div class="pub-grid">
+    <div class="pub-card rec">
+      <span class="rec-badge">⭐ Recommended</span>
+      <div class="pub-platform" style="color:var(--ayesha)">Netlify</div>
+      <div class="pub-for">FREE · Drag & Drop · Instant live URL</div>
+      <ul class="pub-steps">
+        <li>Go to <strong>netlify.com</strong>, create a free account</li>
+        <li>Drag your entire project folder into the Netlify dashboard</li>
+        <li>Get a live URL instantly: <strong>edumate.netlify.app</strong></li>
+        <li>Share this URL with your supervisor for the demo</li>
+        <li>Update by dragging the updated folder again</li>
+        <li>Add Netlify URL to Firebase Authorized Domains in Firebase Console</li>
+      </ul>
+    </div>
+    <div class="pub-card">
+      <div class="pub-platform">GitHub Pages</div>
+      <div class="pub-for">FREE · Good if you use GitHub</div>
+      <ul class="pub-steps">
+        <li>Push your project to a GitHub repository</li>
+        <li>Settings → Pages → Deploy from branch (main)</li>
+        <li>URL: <strong>yourusername.github.io/edumate</strong></li>
+        <li>Auto-updates every time you push new code</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-label">Part 2 — Deploy the Backend C# API (Muqaddas)</div>
+  <div class="pub-grid">
+    <div class="pub-card rec">
+      <span class="rec-badge">⭐ Best for C#</span>
+      <div class="pub-platform" style="color:var(--muqaddas)">Microsoft Azure</div>
+      <div class="pub-for">FREE student tier · Native C# support · Azure SQL included</div>
+      <ul class="pub-steps">
+        <li>Sign up at <strong>azure.microsoft.com/free/students</strong> with university email — free $100 credit</li>
+        <li>Create an <strong>App Service</strong> (for C# API) + <strong>Azure SQL Database</strong> (for Laraib)</li>
+        <li>In Visual Studio → right-click project → Publish → Azure App Service</li>
+        <li>API live at: <strong>edumate-api.azurewebsites.net</strong></li>
+        <li>Ayesha updates BASE in api.js to this URL</li>
+        <li>Add CORS in Program.cs: allow Netlify domain</li>
+      </ul>
+    </div>
+    <div class="pub-card">
+      <div class="pub-platform">Railway.app</div>
+      <div class="pub-for">FREE tier · Simpler setup</div>
+      <ul class="pub-steps">
+        <li>Go to <strong>railway.app</strong>, connect GitHub</li>
+        <li>Deploy from GitHub repo (push C# project)</li>
+        <li>Add SQL Server or use PostgreSQL plugin</li>
+        <li>Good if Azure feels complex to set up</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-label">Part 3 — Database (Laraib)</div>
+  <div class="info success">
+    <strong>For the demo / submission:</strong> Laraib runs all table-creation scripts in Azure SQL (using SSMS connected to Azure). Muqaddas updates the connection string in appsettings.json to point to Azure SQL. For local development, Laraib runs SQL Server locally and shares a local connection string with Muqaddas.
+  </div>
+
+  <div class="sub-label">Pre-submission checklist</div>
+  <ul class="task-list" style="margin-top:4px;">
+    <li class="task-item"><span class="task-icon">✅</span><div class="task-text"><strong>Ayesha — Frontend live on Netlify</strong><span>Works on mobile browser. Google Sign-In redirects correctly. All pages load and call the backend URL.</span></div></li>
+    <li class="task-item"><span class="task-icon">✅</span><div class="task-text"><strong>Muqaddas — C# API live on Azure</strong><span>All endpoints return correct JSON. CORS allows Netlify domain. Firebase token validation works.</span></div></li>
+    <li class="task-item"><span class="task-icon">✅</span><div class="task-text"><strong>Laraib — All tables and procedures on Azure SQL</strong><span>All 10 tables created. Stored procedures tested. Leaderboard view returns data.</span></div></li>
+    <li class="task-item"><span class="task-icon">✅</span><div class="task-text"><strong>Khalida — All 5 AI features working</strong><span>Gemini API key set. Study plan, notes, quiz, flashcards, and tutor chat all return real AI responses.</span></div></li>
+    <li class="task-item"><span class="task-icon">✅</span><div class="task-text"><strong>End-to-end user flow tested</strong><span>Sign in → Onboarding → Dashboard → Study → Click Notes/Quiz/Ask AI → Focus session → Stats update → Groups visible.</span></div></li>
+    <li class="task-item"><span class="task-icon">✅</span><div class="task-text"><strong>XP and Streak update correctly</strong><span>Complete a focus session → XP goes up on dashboard. Login two days in a row → streak increments.</span></div></li>
+  </ul>
+
+  <div style="height:1px;background:var(--border);margin:48px 0 32px;"></div>
+  <div style="text-align:center;padding-bottom:20px;">
+    <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.14em;margin-bottom:10px;text-transform:uppercase;">EduMate · Team of Four</div>
+    <div style="font-family:'Syne',sans-serif;font-size:19px;font-weight:700;color:var(--muted2);">Ayesha &nbsp;·&nbsp; Laraib &nbsp;·&nbsp; Muqaddas &nbsp;·&nbsp; Khalida</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:10px;">Build it right. Ship it proud. 🚀</div>
+  </div>
+
+</section>
+</div>
+</body>
+</html>
